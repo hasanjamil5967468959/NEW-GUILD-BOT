@@ -1,0 +1,28 @@
+HASAN CR — MERGED RAILWAY PROJECT
+==================================
+
+Merge basis:
+- Preserved the old project app.py, templates, protobuf modules, message IDs,
+  assets, .python-version, Procfile and railway.toml.
+- Updated br_engine.py and guest_generator.py from the new project.
+- Kept the old requirements set and protobuf>=7.35.1,<8 constraint.
+- Hardened ADMIN_PASSWORD fallback when the environment variable is unset/empty.
+- Added authentication and owner/admin authorization to /api/clan/info.
+
+Important deployment notes:
+- Keep this repository private because app.py contains the requested admin
+  password fallback. Prefer setting ADMIN_PASSWORD in Railway Variables.
+- Attach a Railway Volume and configure the app's persistent data directory
+  before deployment if you need JSON data to survive redeployments. This
+  source project currently uses paths relative to the application directory;
+  no automatic volume-path migration was made because the ZIPs contain no
+  live JSON database to migrate.
+- No live users.json/accounts.json/team JSON/payment JSON files were included
+  in either ZIP. Existing production data must be backed up from the current
+  Railway Volume before deploying this merge.
+- Test external game services separately; their availability and API behavior
+  cannot be established by offline static tests.
+
+Start command: python app.py
+Health check: /api/ping
+Python: 3.11.11
